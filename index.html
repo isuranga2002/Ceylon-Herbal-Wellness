@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Herbal Wellness | Arugam Bay's Sanctuary of Healing</title>
+    <meta name="description"
+        content="Experience authentic Sri Lankan Ayurvedic healing at Ceylon Herbal Wellness in Arugam Bay. Traditional herbal massages, natural wellness treatments, and ancient healing rituals.">
+    <meta name="keywords"
+        content="Ceylon Herbal Wellness, Arugam Bay spa, Sri Lankan massage, Ayurvedic treatment, herbal massage, wellness spa, traditional healing, full body massage, foot massage, face massage, Sri Lanka wellness, natural healing, herbal oil massage">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- PRELOADER — Animated Lotus SVG Drawing         -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <p class="preloader-text">Ceylon Herbal Wellness</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- NAVIGATION — Sticky Glassmorphism              -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <nav id="navbar" class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <svg class="nav-lotus-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 5 C20 5, 28 14, 28 22 C28 28, 20 33, 20 33 C20 33, 12 28, 12 22 C12 14, 20 5, 20 5Z"
+                        fill="var(--gold)" opacity="0.9" />
+                    <path d="M20 12 C20 12, 10 10, 5 18 C0 26, 10 32, 14 30" fill="var(--green)" opacity="0.7" />
+                    <path d="M20 12 C20 12, 30 10, 35 18 C40 26, 30 32, 26 30" fill="var(--green)" opacity="0.7" />
+                </svg>
+                <span>Ceylon Herbal Wellness</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">Heritage</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="nav-cta magnetic-btn" onclick="openBookingModal()">Book Now</button>
+            <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- HERO SECTION — Full-screen immersive            -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="hero" class="hero">
+        <div class="hero-bg">
+            <img src="images/hero-bg.jpg" alt="Ceylon Herbal Wellness spa ambiance" class="hero-bg-img">
+            <div class="hero-overlay"></div>
+        </div>
+        <!-- Animated Liya-Wela vine overlay -->
+        <svg class="hero-vine-overlay" viewBox="0 0 1440 900" xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none">
+            <path class="vine-path"
+                d="M0,450 C120,400 240,500 360,450 C480,400 600,500 720,450 C840,400 960,500 1080,450 C1200,400 1320,500 1440,450" />
+            <path class="vine-path vine-path-2"
+                d="M0,460 C160,420 320,510 480,460 C640,410 800,510 960,460 C1120,410 1280,510 1440,460" />
+            <!-- Decorative leaves on vine -->
+            <g class="vine-leaves">
+                <ellipse cx="180" cy="435" rx="12" ry="6" transform="rotate(-30 180 435)" />
+                <ellipse cx="540" cy="465" rx="12" ry="6" transform="rotate(20 540 465)" />
+                <ellipse cx="900" cy="435" rx="12" ry="6" transform="rotate(-25 900 435)" />
+                <ellipse cx="1260" cy="465" rx="12" ry="6" transform="rotate(15 1260 465)" />
+            </g>
+        </svg>
+        <div class="hero-content">
+            <p class="hero-subtitle reveal-text">Arugam Bay's Sanctuary of Healing</p>
+            <h1 class="hero-title">
+                <span class="reveal-text delay-1">Ceylon</span>
+                <span class="reveal-text delay-2">Herbal</span>
+                <span class="reveal-text delay-3">Wellness</span>
+            </h1>
+            <p class="hero-desc reveal-text delay-4">Discover ancient Sri Lankan Ayurvedic healing traditions, blended
+                with the natural energy of Arugam Bay's pristine coastline.</p>
+            <div class="hero-actions reveal-text delay-5">
+                <button class="btn-primary magnetic-btn" onclick="openBookingModal()">
+                    <span>Book Your Experience</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+                <a href="#services" class="btn-secondary magnetic-btn">Explore Services</a>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-dot"></div>
+            </div>
+            <span>Scroll to Explore</span>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- LIYA-WELA VINE DIVIDER SVG                     -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div class="vine-divider scroll-reveal">
+        <svg viewBox="0 0 1200 80" xmlns="http://www.w3.org/2000/svg" class="divider-svg">
+            <!-- Main Liya-Wela vine with ornate scrollwork -->
+            <path class="divider-vine"
+                d="M0,40 C30,20 60,20 90,40 C120,60 150,60 180,40 C210,20 240,20 270,40 C300,60 330,60 360,40 C390,20 420,20 450,40 C480,60 510,60 540,40 C570,20 600,20 630,40 C660,60 690,60 720,40 C750,20 780,20 810,40 C840,60 870,60 900,40 C930,20 960,20 990,40 C1020,60 1050,60 1080,40 C1110,20 1140,20 1170,40 C1185,50 1200,50 1200,40" />
+            <!-- Secondary vine -->
+            <path class="divider-vine"
+                d="M0,40 C40,55 80,15 120,40 C160,65 200,15 240,40 C280,65 320,15 360,40 C400,65 440,15 480,40 C520,65 560,15 600,40 C640,65 680,15 720,40 C760,65 800,15 840,40 C880,65 920,15 960,40 C1000,65 1040,15 1080,40 C1120,65 1160,15 1200,40"
+                style="stroke-dasharray:2000;stroke-dashoffset:2000;opacity:0.15" />
+            <!-- Curling leaf scrolls along vine -->
+            <path class="divider-vine" d="M90,40 C85,25 70,18 60,22 C50,26 52,38 60,40" style="animation-delay:0.5s" />
+            <path class="divider-vine" d="M90,40 C85,55 70,62 60,58 C50,54 52,42 60,40" style="animation-delay:0.5s" />
+            <path class="divider-vine" d="M270,40 C275,22 290,15 300,20 C310,25 305,38 298,40"
+                style="animation-delay:0.8s" />
+            <path class="divider-vine" d="M270,40 C275,58 290,65 300,60 C310,55 305,42 298,40"
+                style="animation-delay:0.8s" />
+            <path class="divider-vine" d="M450,40 C445,25 430,18 420,22 C410,26 412,38 420,40"
+                style="animation-delay:1.1s" />
+            <path class="divider-vine" d="M630,40 C635,22 650,15 660,20 C670,25 665,38 658,40"
+                style="animation-delay:1.4s" />
+            <path class="divider-vine" d="M810,40 C805,25 790,18 780,22 C770,26 772,38 780,40"
+                style="animation-delay:1.7s" />
+            <path class="divider-vine" d="M990,40 C995,22 1010,15 1020,20 C1030,25 1025,38 1018,40"
+                style="animation-delay:2s" />
+            <!-- Kandyan lotus buds at intersections -->
+            <g class="divider-bud">
+                <path
+                    d="M178,40 C178,32 182,26 186,30 C182,26 188,22 190,28 C188,22 194,22 194,28 C194,22 200,22 198,28 C200,22 206,26 202,30 C206,26 210,32 210,40 C210,40 194,48 178,40Z" />
+            </g>
+            <g class="divider-bud">
+                <path
+                    d="M538,40 C538,32 542,26 546,30 C542,26 548,22 550,28 C548,22 554,22 554,28 C554,22 560,22 558,28 C560,22 566,26 562,30 C566,26 570,32 570,40 C570,40 554,48 538,40Z" />
+            </g>
+            <g class="divider-bud">
+                <path
+                    d="M898,40 C898,32 902,26 906,30 C902,26 908,22 910,28 C908,22 914,22 914,28 C914,22 920,22 918,28 C920,22 926,26 922,30 C926,26 930,32 930,40 C930,40 914,48 898,40Z" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- ABOUT / HERITAGE SECTION                        -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-text scroll-reveal">
+                <span class="section-tag">Our Heritage</span>
+                <h2 class="section-title">Ancient Wisdom,<br>Modern Healing</h2>
+                <p>For centuries, the island of Sri Lanka — ancient Ceylon — has been a treasure trove of natural
+                    healing. Our ancestors discovered the profound therapeutic properties of herbs like
+                    <em>Gotukola</em>, <em>Kohomba</em>, and <em>Veniwelgeta</em>, creating a holistic tradition of
+                    wellness that transcends time.
+                </p>
+                <p>At Ceylon Herbal Wellness, we honour this sacred legacy. Nestled in the heart of Arugam Bay, where
+                    the Indian Ocean's energy meets the ancient earth, we offer authentic Ayurvedic treatments using
+                    100% natural, locally sourced herbal preparations.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number counter" data-target="2500">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Years of Tradition</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number counter" data-target="100">0</span><span class="stat-percent">%</span>
+                        <span class="stat-label">Natural Ingredients</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number counter" data-target="10">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Healing Treatments</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-art scroll-reveal">
+                <!-- Twin Hansa (Swans) — AI-generated Embekke Devalaya art -->
+                <img class="hansa-img" src="images/hansa-twin-swans.png"
+                    alt="Twin Hansa Swans — Embekke Devalaya traditional Sri Lankan art" loading="lazy">
+
+                <div class="art-caption">
+                    <span>Twin Hansa</span> — Sacred swans of Embekke Devalaya, symbols of grace and devotion
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- SERVICES SECTION — 3D Parallax Cards            -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="services" class="services">
+        <div class="services-header scroll-reveal">
+            <span class="section-tag">Our Treatments</span>
+            <h2 class="section-title">Healing Services</h2>
+            <p class="section-desc">Each treatment is a journey — crafted using time-honoured Ayurvedic techniques and
+                the finest natural herbal preparations from Ceylon.</p>
+        </div>
+        <div class="services-grid">
+            <!-- Service Card 1 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="Back Neck & Shoulder Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-back-neck.jpg" alt="Back Neck and Shoulder Massage" class="card-image"
+                        loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Back Neck &<br>Shoulder Massage</h3>
+                    <p class="card-desc">Release deep tension from your upper body with traditional herbal oil
+                        techniques.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('Back Neck & Shoulder Massage')">Book
+                        Now</button>
+                </div>
+                <!-- Sri Lankan floral corner borders -->
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="Face Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-face.jpg" alt="Face Massage" class="card-image" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Face<br>Massage</h3>
+                    <p class="card-desc">Rejuvenate your skin with gentle Ayurvedic facial techniques using natural
+                        herbal creams.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('Face Massage')">Book Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="Hand Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-hand.jpg" alt="Hand Massage" class="card-image" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Hand<br>Massage</h3>
+                    <p class="card-desc">Soothe tired hands with aromatic herbal oils and traditional pressure-point
+                        therapy.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('Hand Massage')">Book Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="Head Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-head.jpg" alt="Head Massage" class="card-image" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Head<br>Massage</h3>
+                    <p class="card-desc">Calm your mind with a deeply relaxing head massage using cooling herbal
+                        preparations.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('Head Massage')">Book Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 5 -->
+            <div class="service-card tilt-card scroll-reveal featured-card" data-service="90 Minutes Full Body Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-fullbody.jpg" alt="90 Minutes Full Body Massage" class="card-image"
+                        loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <span class="card-badge">Signature</span>
+                    <h3 class="card-title">90 Minutes<br>Full Body Massage</h3>
+                    <p class="card-desc">Our signature experience — a complete head-to-toe healing journey using
+                        traditional Ceylon herbal oils.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('90 Minutes Full Body Massage')">Book
+                        Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 6 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="60 Minutes Full Body Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-fullbody.jpg" alt="60 Minutes Full Body Massage" class="card-image"
+                        loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">60 Minutes<br>Full Body Massage</h3>
+                    <p class="card-desc">A focused full-body treatment to restore balance and relieve muscle tension
+                        naturally.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('60 Minutes Full Body Massage')">Book
+                        Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 7 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="Foot Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-foot.jpg" alt="Foot Massage" class="card-image" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Foot<br>Massage</h3>
+                    <p class="card-desc">Revitalize your feet with herbal oil reflexology, stimulating natural healing
+                        energy points.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('Foot Massage')">Book Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 8 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="Foot & Leg Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-foot.jpg" alt="Foot and Leg Massage" class="card-image" loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">Foot & Leg<br>Massage</h3>
+                    <p class="card-desc">Complete lower body therapy combining foot reflexology with deep leg muscle
+                        relief.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('Foot & Leg Massage')">Book Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 9 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="60 Minutes Foot & Leg Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-foot.jpg" alt="60 Minutes Foot and Leg Massage" class="card-image"
+                        loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">60 Minutes<br>Foot & Leg Massage</h3>
+                    <p class="card-desc">An extended session combining herbal oil reflexology with therapeutic leg
+                        treatment.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('60 Minutes Foot & Leg Massage')">Book
+                        Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+
+            <!-- Service Card 10 -->
+            <div class="service-card tilt-card scroll-reveal" data-service="40 Minutes Body Massage">
+                <div class="card-image-wrap">
+                    <img src="images/service-fullbody.jpg" alt="40 Minutes Body Massage" class="card-image"
+                        loading="lazy">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 40 40">
+                            <path d="M20 5 C20 5,28 14,28 22 C28 28,20 33,20 33 C20 33,12 28,12 22 C12 14,20 5,20 5Z"
+                                fill="var(--gold)" />
+                        </svg>
+                    </div>
+                    <h3 class="card-title">40 Minutes<br>Body Massage</h3>
+                    <p class="card-desc">A quick yet effective body massage to rejuvenate and re-energize your day.</p>
+                    <button class="card-btn magnetic-btn" onclick="bookService('40 Minutes Body Massage')">Book
+                        Now</button>
+                </div>
+                <svg class="card-border-tl" viewBox="0 0 60 60">
+                    <path d="M5,55 C5,30 5,5 30,5 M5,45 C5,20 15,10 35,5" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="5" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+                <svg class="card-border-br" viewBox="0 0 60 60">
+                    <path d="M55,5 C55,30 55,55 30,55 M55,15 C55,40 45,50 25,55" stroke="var(--gold)" fill="none"
+                        stroke-width="1.5" />
+                    <circle cx="30" cy="55" r="3" fill="var(--gold)" opacity="0.5" />
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- KANDYAN LOTUS FLOWER ART — Traditional motif   -->
+    <!-- ═══════════════════════════════════════════════ -->
+
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- MARQUEE — Ancient Healing Story                -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <span class="marquee-item">&#10048; Ancient Ceylon Healing</span>
+                <span class="marquee-item">&#10048; Gotukola &middot; Kohomba &middot; Veniwelgeta</span>
+                <span class="marquee-item">&#10048; 2500 Years of Ayurvedic Wisdom</span>
+                <span class="marquee-item">&#10048; Arugam Bay's Natural Energy</span>
+                <span class="marquee-item">&#10048; 100% Natural Herbal Preparations</span>
+                <span class="marquee-item">&#10048; Traditional Oil Therapy</span>
+                <span class="marquee-item">&#10048; Ancient Ceylon Healing</span>
+                <span class="marquee-item">&#10048; Gotukola &middot; Kohomba &middot; Veniwelgeta</span>
+                <span class="marquee-item">&#10048; 2500 Years of Ayurvedic Wisdom</span>
+                <span class="marquee-item">&#10048; Arugam Bay's Natural Energy</span>
+                <span class="marquee-item">&#10048; 100% Natural Herbal Preparations</span>
+                <span class="marquee-item">&#10048; Traditional Oil Therapy</span>
+            </div>
+        </div>
+        <div class="marquee-track marquee-reverse">
+            <div class="marquee-content">
+                <span class="marquee-item gold">&#9753; Sanctuary of Healing</span>
+                <span class="marquee-item gold">&#9753; Nelum Mala &middot; Lotus Therapy</span>
+                <span class="marquee-item gold">&#9753; Sacred Island Tradition</span>
+                <span class="marquee-item gold">&#9753; Herbal Oil Rituals</span>
+                <span class="marquee-item gold">&#9753; Mind Body Soul</span>
+                <span class="marquee-item gold">&#9753; Ceylon Wellness Heritage</span>
+                <span class="marquee-item gold">&#9753; Sanctuary of Healing</span>
+                <span class="marquee-item gold">&#9753; Nelum Mala &middot; Lotus Therapy</span>
+                <span class="marquee-item gold">&#9753; Sacred Island Tradition</span>
+                <span class="marquee-item gold">&#9753; Herbal Oil Rituals</span>
+                <span class="marquee-item gold">&#9753; Mind Body Soul</span>
+                <span class="marquee-item gold">&#9753; Ceylon Wellness Heritage</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- GALLERY SECTION                                 -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <section id="gallery" class="gallery">
+        <div class="gallery-header scroll-reveal">
+            <span class="section-tag">Gallery</span>
+            <h2 class="section-title">Moments of Serenity</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item scroll-reveal" style="--delay: 0s">
+                <img src="images/hero-bg.jpg" alt="Spa ambiance with herbal preparations" loading="lazy">
+                <div class="gallery-overlay">
+                    <span>Herbal Preparations</span>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" style="--delay: 0.1s">
+                <img src="images/service-fullbody.jpg" alt="Traditional massage treatment" loading="lazy">
+                <div class="gallery-overlay">
+                    <span>Traditional Treatment</span>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" style="--delay: 0.2s">
+                <img src="images/service-face.jpg" alt="Face treatment" loading="lazy">
+                <div class="gallery-overlay">
+                    <span>Face Therapy</span>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" style="--delay: 0.3s">
+                <img src="images/service-foot.jpg" alt="Foot spa treatment" loading="lazy">
+                <div class="gallery-overlay">
+                    <span>Foot Spa Ritual</span>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" style="--delay: 0.4s">
+                <img src="images/service-hand.jpg" alt="Hand massage" loading="lazy">
+                <div class="gallery-overlay">
+                    <span>Hand Therapy</span>
+                </div>
+            </div>
+            <div class="gallery-item scroll-reveal" style="--delay: 0.5s">
+                <img src="images/service-head.jpg" alt="Head massage" loading="lazy">
+                <div class="gallery-overlay">
+                    <span>Head Massage</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- BOOKING MODAL                                   -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeBookingModal()" aria-label="Close">&times;</button>
+            <div class="modal-header">
+                <svg class="modal-lotus" viewBox="0 0 60 60">
+                    <path d="M30 5 C30 5,42 18,42 30 C42 40,30 50,30 50 C30 50,18 40,18 30 C18 18,30 5,30 5Z"
+                        fill="var(--gold)" opacity="0.3" />
+                    <path d="M30 15 C30 15,16 12,8 24 C0 36,14 46,20 43" fill="var(--green)" opacity="0.2" />
+                    <path d="M30 15 C30 15,44 12,52 24 C60 36,46 46,40 43" fill="var(--green)" opacity="0.2" />
+                </svg>
+                <h2>Book Your Healing Experience</h2>
+                <p>Select your treatment and preferred time</p>
+            </div>
+            <form class="modal-form" id="bookingForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="servicePick">Treatment</label>
+                    <select id="servicePick" required>
+                        <option value="">Select a treatment...</option>
+                        <option value="Back Neck & Shoulder Massage">Back Neck & Shoulder Massage</option>
+                        <option value="Face Massage">Face Massage</option>
+                        <option value="Hand Massage">Hand Massage</option>
+                        <option value="Head Massage">Head Massage</option>
+                        <option value="90 Minutes Full Body Massage">90 Minutes Full Body Massage</option>
+                        <option value="60 Minutes Full Body Massage">60 Minutes Full Body Massage</option>
+                        <option value="Foot Massage">Foot Massage</option>
+                        <option value="Foot & Leg Massage">Foot & Leg Massage</option>
+                        <option value="60 Minutes Foot & Leg Massage">60 Minutes Foot & Leg Massage</option>
+                        <option value="40 Minutes Body Massage">40 Minutes Body Massage</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookDate">Preferred Date</label>
+                        <input type="date" id="bookDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookTime">Preferred Time</label>
+                        <input type="time" id="bookTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bookName">Your Name</label>
+                    <input type="text" id="bookName" placeholder="Enter your name" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-whatsapp magnetic-btn" onclick="bookViaWhatsApp()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        <span>Book via WhatsApp</span>
+                    </button>
+                    <button type="button" class="btn-email magnetic-btn" onclick="bookViaEmail()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="M22 4l-10 8L2 4" />
+                        </svg>
+                        <span>Book via Email</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- FLOATING WHATSAPP WIDGET                        -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <a href="https://wa.me/94XXXXXXXXXX?text=Hi%20Ceylon%20Herbal%20Wellness%2C%20I%20would%20like%20to%20book%20a%20treatment."
+        class="whatsapp-float magnetic-btn" target="_blank" rel="noopener" aria-label="Contact via WhatsApp">
+        <!-- Oil lamp shaped WhatsApp icon -->
+        <svg viewBox="0 0 50 50" class="wa-lamp">
+            <path class="lamp-body"
+                d="M25 8 C25 8, 35 15, 35 25 C35 33, 25 40, 25 40 C25 40, 15 33, 15 25 C15 15, 25 8, 25 8Z" />
+            <path class="lamp-flame" d="M25 10 C25 10, 28 5, 25 2 C22 5, 25 10, 25 10Z" />
+            <line class="lamp-base" x1="20" y1="40" x2="30" y2="40" />
+            <line class="lamp-stand" x1="25" y1="40" x2="25" y2="46" />
+            <line class="lamp-foot" x1="18" y1="46" x2="32" y2="46" />
+        </svg>
+        <span class="wa-tooltip">Chat with us</span>
+    </a>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- FOOTER                                          -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <footer id="contact" class="footer">
+        <!-- Animated vine border at top of footer -->
+        <div class="footer-vine">
+            <svg viewBox="0 0 1200 40" xmlns="http://www.w3.org/2000/svg" class="footer-vine-svg">
+                <path class="footer-vine-path"
+                    d="M0,20 C40,5 80,35 120,20 C160,5 200,35 240,20 C280,5 320,35 360,20 C400,5 440,35 480,20 C520,5 560,35 600,20 C640,5 680,35 720,20 C760,5 800,35 840,20 C880,5 920,35 960,20 C1000,5 1040,35 1080,20 C1120,5 1160,35 1200,20" />
+            </svg>
+        </div>
+
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h3>Ceylon Herbal Wellness</h3>
+                    <p>Arugam Bay's Sanctuary of Healing</p>
+                    <p class="footer-tagline">Where ancient wisdom meets the healing rhythm of the Indian Ocean.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">Heritage</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
+                            Arugam Bay, Sri Lanka
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                            </svg>
+                            <a href="tel:+94XXXXXXXXXX">+94 XX XXX XXXX</a>
+                        </li>
+                        <li>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="M22 4l-10 8L2 4" />
+                            </svg>
+                            <a href="mailto:info@ceylonherbalwellness.com">info@ceylonherbalwellness.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Gaja-Singhe (Elephant-Lion) — Heritage Symbol in Medallion -->
+            <div class="footer-heritage">
+                <svg class="gaja-singhe-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <p class="heritage-label">Gaja-Singhe — The legendary Elephant-Lion of Sri Lankan heritage, Embekke
+                        Devalaya</p>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Ceylon Herbal Wellness. Arugam Bay, Sri Lanka. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
