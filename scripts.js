@@ -193,142 +193,319 @@ document.querySelectorAll('.magnetic-btn').forEach(btn => {
 });
 
 // ═══════════════════════════════════════════════════════
-// BOOKING MODAL
+// BOOKING SYSTEM LOGIC — Step 1 Modal + Step 2 Full-Page
 // ═══════════════════════════════════════════════════════
 const bookingModal = document.getElementById('bookingModal');
-const servicePick = document.getElementById('servicePick');
-const bookDate = document.getElementById('bookDate');
-const bookTime = document.getElementById('bookTime');
+const bookingPage = document.getElementById('bookingPage');
 const bookName = document.getElementById('bookName');
+const bookPhone = document.getElementById('bookPhone');
+const servicePick = document.getElementById('servicePick');
+const calendarGrid = document.getElementById('calendarGrid');
+const currentMonthYear = document.getElementById('currentMonthYear');
+const prevMonthBtn = document.getElementById('prevMonth');
+const nextMonthBtn = document.getElementById('nextMonth');
+const timeSlotsGrid = document.getElementById('timeSlotsGrid');
+const selectedDateDisplay = document.getElementById('selectedDateDisplay');
+const summaryDate = document.getElementById('summaryDate');
+const summaryTime = document.getElementById('summaryTime');
 
-// Set minimum date to today
-const today = new Date().toISOString().split('T')[0];
-bookDate.setAttribute('min', today);
+let currentDate = new Date();
+let currentMonth = currentDate.getMonth();
+let currentYear = currentDate.getFullYear();
+let selectedDate = null;
+let selectedTime = null;
+let selectedServiceName = '';
 
+// ─── Step 1: Open service selection modal ───
 function openBookingModal(serviceName) {
+    if (!bookingModal) return;
+    if (serviceName) {
+        // Jump straight to full-page booking view
+        selectBookingService(serviceName, '', 'A premium Ayurvedic treatment using traditional Ceylon herbal oils.', 'service-fullbody.jpg', 'Treatment');
+        return;
+    }
     bookingModal.classList.add('active');
     document.body.style.overflow = 'hidden';
-    if (serviceName) {
-        servicePick.value = serviceName;
-    }
 }
 
 function closeBookingModal() {
+    if (!bookingModal) return;
     bookingModal.classList.remove('active');
     document.body.style.overflow = '';
 }
 
-// Close modal on background click
-bookingModal.addEventListener('click', (e) => {
-    if (e.target === bookingModal) {
-        closeBookingModal();
+// ─── Step 2: Open full-page booking view ───
+// Called when a service card is clicked (name, duration in minutes, description, imgFile, tag)
+function selectBookingService(name, duration, desc, imgFile, tag) {
+    // Close Step 1 modal
+    if (bookingModal) bookingModal.classList.remove('active');
+
+    selectedServiceName = name;
+    if (servicePick) servicePick.value = name;
+
+    // Populate the booking page overlay
+    const el = (id) => document.getElementById(id);
+
+    if (el('bpServiceName')) el('bpServiceName').textContent = name;
+    if (el('bpFormServiceName')) el('bpFormServiceName').textContent = name;
+    if (el('bpServiceTag')) el('bpServiceTag').textContent = tag || 'Treatment';
+    if (el('bpDuration')) el('bpDuration').textContent = duration ? duration + ' min' : '';
+    if (el('bpFormDuration')) el('bpFormDuration').textContent = duration ? duration + ' min session' : '';
+    if (el('bpServiceDesc')) el('bpServiceDesc').textContent = desc || '';
+
+    if (el('bpServiceImg')) {
+        el('bpServiceImg').src = 'images/' + (imgFile || 'service-fullbody.jpg');
+        el('bpServiceImg').alt = name;
     }
-});
 
-// Close modal on Escape key
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeBookingModal();
-});
+    // Reset booking state
+    selectedDate = null;
+    selectedTime = null;
+    if (summaryDate) summaryDate.textContent = 'No date selected';
+    if (summaryTime) summaryTime.textContent = 'No time selected';
+    if (selectedDateDisplay) selectedDateDisplay.textContent = 'Select a Date';
 
-// Quick book from service card
+    // Open the full-page overlay
+    if (bookingPage) bookingPage.classList.add('active');
+    document.body.style.overflow = 'hidden';
+
+    // Render calendar
+    renderCalendar(currentMonth, currentYear);
+}
+
+function closeBookingPage() {
+    if (bookingPage) bookingPage.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+// Called from "All Services" back button in the booking page overlay
+function goBackToStep1() {
+    closeBookingPage();
+    openBookingModal();
+}
+
+// Called from page service card "Book Now" buttons
 function bookService(serviceName) {
     openBookingModal(serviceName);
 }
 
-// ═══════════════════════════════════════════════════════
-// WHATSAPP BOOKING
-// ═══════════════════════════════════════════════════════
-function bookViaWhatsApp() {
-    const service = servicePick.value;
-    const date = bookDate.value;
-    const time = bookTime.value;
-    const name = bookName.value;
+if (bookingModal) {
+    bookingModal.addEventListener('click', (e) => {
+        if (e.target === bookingModal) closeBookingModal();
+    });
+}
 
-    if (!service || !date || !time || !name) {
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeBookingPage();
+        closeBookingModal();
+    }
+});
+
+// ─── Calendar Logic ───
+const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function renderCalendar(month, year) {
+    if (!calendarGrid) return;
+    calendarGrid.innerHTML = "";
+    currentMonthYear.textContent = `${monthNames[month]} ${year}`;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    // Empty slots for previous month
+    for (let i = 0; i < firstDay; i++) {
+        const emptySlot = document.createElement('div');
+        calendarGrid.appendChild(emptySlot);
+    }
+
+    // Days numbers
+    for (let i = 1; i <= daysInMonth; i++) {
+        const dayEl = document.createElement('div');
+        dayEl.classList.add('calendar-day');
+        dayEl.textContent = i;
+
+        const dateToCheck = new Date(year, month, i);
+
+        // Disable past dates
+        if (dateToCheck < today) {
+            dayEl.classList.add('disabled');
+        } else {
+            dayEl.addEventListener('click', () => selectDate(dateToCheck, dayEl));
+        }
+
+        // Highlight today
+        if (dateToCheck.getTime() === today.getTime()) {
+            dayEl.classList.add('today');
+        }
+
+        // Highlight selected
+        if (selectedDate && dateToCheck.toDateString() === selectedDate.toDateString()) {
+            dayEl.classList.add('selected');
+        }
+
+        calendarGrid.appendChild(dayEl);
+    }
+}
+
+if (prevMonthBtn) {
+    prevMonthBtn.addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        renderCalendar(currentMonth, currentYear);
+    });
+}
+
+if (nextMonthBtn) {
+    nextMonthBtn.addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar(currentMonth, currentYear);
+    });
+}
+
+function selectDate(date, dayEl) {
+    // Remove previous selection
+    document.querySelectorAll('.calendar-day.selected').forEach(el => el.classList.remove('selected'));
+
+    selectedDate = date;
+    dayEl.classList.add('selected');
+
+    const dateString = date.toLocaleDateString('en-GB', { weekday: 'long', month: 'long', day: 'numeric' });
+    if (selectedDateDisplay) selectedDateDisplay.textContent = dateString;
+    if (summaryDate) summaryDate.textContent = date.toLocaleDateString('en-GB');
+
+    // Reset time selection when date changes
+    selectedTime = null;
+    if (summaryTime) summaryTime.textContent = "—";
+
+    renderTimeSlots();
+}
+
+// ─── Time Slot Logic ───
+function renderTimeSlots() {
+    timeSlotsGrid.innerHTML = "";
+
+    const startHour = 10;
+    const endHour = 20; // 8 PM
+
+    for (let hour = startHour; hour < endHour; hour++) {
+        createTimeSlot(hour, "00");
+        createTimeSlot(hour, "30");
+    }
+}
+
+function createTimeSlot(hour, minutes) {
+    const period = hour >= 12 ? 'PM' : 'AM';
+    const displayHour = hour > 12 ? hour - 12 : hour;
+    const timeString = `${displayHour}:${minutes} ${period}`;
+
+    const slotEl = document.createElement('div');
+    slotEl.classList.add('time-slot');
+    slotEl.textContent = timeString;
+
+    slotEl.addEventListener('click', () => {
+        document.querySelectorAll('.time-slot.selected').forEach(el => el.classList.remove('selected'));
+        slotEl.classList.add('selected');
+        selectedTime = timeString;
+        if (summaryTime) summaryTime.textContent = timeString;
+    });
+
+    timeSlotsGrid.appendChild(slotEl);
+}
+
+// ─── Booking Actions ───
+function highlightEmptyFields() {
+    if (!selectedDate) {
+        document.querySelector('.calendar-section').style.outline = "2px solid #C0392B";
+    }
+    if (selectedDate && !selectedTime) {
+        document.querySelector('.time-section').style.outline = "2px solid #C0392B";
+    }
+
+    if (bookName && !bookName.value) {
+        bookName.style.borderColor = '#C0392B';
+    }
+
+    setTimeout(() => {
+        const cs = document.querySelector('.calendar-section');
+        const ts = document.querySelector('.time-section');
+        if (cs) cs.style.outline = "";
+        if (ts) ts.style.outline = "";
+        if (bookName) bookName.style.borderColor = "";
+    }, 2000);
+}
+
+function bookViaWhatsApp() {
+    const nameVal = bookName ? bookName.value : '';
+    const serviceVal = selectedServiceName || (servicePick ? servicePick.value : '');
+
+    if (!selectedDate || !selectedTime || !serviceVal || !nameVal) {
         highlightEmptyFields();
         return;
     }
 
-    const formattedDate = new Date(date).toLocaleDateString('en-GB', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
+    const formattedDate = selectedDate.toLocaleDateString('en-GB', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
 
     const message = `Hi ${CONFIG.businessName}! 🌿
-
 I would like to book a treatment:
 
-🧖 *Treatment:* ${service}
+🧖 *Treatment:* ${serviceVal}
 📅 *Date:* ${formattedDate}
-🕐 *Time:* ${time}
-👤 *Name:* ${name}
+🕐 *Time:* ${selectedTime}
+👤 *Name:* ${nameVal}
+📞 *Phone:* ${bookPhone && bookPhone.value ? bookPhone.value : 'Not provided'}
 
 Please confirm my booking. Thank you! 🙏`;
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappURL = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodedMessage}`;
-
+    const whatsappURL = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappURL, '_blank');
+    closeBookingPage();
     closeBookingModal();
 }
 
-// ═══════════════════════════════════════════════════════
-// EMAIL BOOKING
-// ═══════════════════════════════════════════════════════
 function bookViaEmail() {
-    const service = servicePick.value;
-    const date = bookDate.value;
-    const time = bookTime.value;
-    const name = bookName.value;
+    const nameVal = bookName ? bookName.value : '';
+    const serviceVal = selectedServiceName || (servicePick ? servicePick.value : '');
 
-    if (!service || !date || !time || !name) {
+    if (!selectedDate || !selectedTime || !serviceVal || !nameVal) {
         highlightEmptyFields();
         return;
     }
 
-    const formattedDate = new Date(date).toLocaleDateString('en-GB', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
+    const formattedDate = selectedDate.toLocaleDateString('en-GB', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
     });
 
-    const subject = `Booking Request: ${service} — ${CONFIG.businessName}`;
+    const subject = `Booking Request: ${serviceVal} — ${CONFIG.businessName}`;
     const body = `Dear ${CONFIG.businessName} Team,
 
 I would like to book the following treatment:
 
-Treatment: ${service}
-Preferred Date: ${formattedDate}
-Preferred Time: ${time}
-Name: ${name}
+Treatment: ${serviceVal}
+Date: ${formattedDate}
+Time: ${selectedTime}
+Name: ${nameVal}
+Phone: ${bookPhone && bookPhone.value ? bookPhone.value : 'Not provided'}
 
-Please confirm my booking at your earliest convenience.
+Please confirm my booking.
 
 Thank you,
-${name}`;
+${nameVal}`;
 
-    const mailtoURL = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    window.location.href = mailtoURL;
+    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    closeBookingPage();
     closeBookingModal();
-}
-
-// Highlight empty fields
-function highlightEmptyFields() {
-    const fields = [servicePick, bookDate, bookTime, bookName];
-    fields.forEach(field => {
-        if (!field.value) {
-            field.style.borderColor = '#C0392B';
-            field.style.boxShadow = '0 0 0 3px rgba(192,57,43,0.1)';
-            setTimeout(() => {
-                field.style.borderColor = '';
-                field.style.boxShadow = '';
-            }, 2000);
-        }
-    });
 }
 
 // ═══════════════════════════════════════════════════════

@@ -330,7 +330,7 @@
             <!-- Service Card 5 -->
             <div class="service-card tilt-card scroll-reveal featured-card" data-service="90 Minutes Full Body Massage">
                 <div class="card-image-wrap">
-                    <img src="images/service-fullbody.jpg" alt="90 Minutes Full Body Massage" class="card-image"
+                    <img src="images/service-fullbody-90.jpg" alt="90 Minutes Full Body Massage" class="card-image"
                         loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
@@ -363,7 +363,7 @@
             <!-- Service Card 6 -->
             <div class="service-card tilt-card scroll-reveal" data-service="60 Minutes Full Body Massage">
                 <div class="card-image-wrap">
-                    <img src="images/service-fullbody.jpg" alt="60 Minutes Full Body Massage" class="card-image"
+                    <img src="images/service-fullbody-60.jpg" alt="60 Minutes Full Body Massage" class="card-image"
                         loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
@@ -425,7 +425,7 @@
             <!-- Service Card 8 -->
             <div class="service-card tilt-card scroll-reveal" data-service="Foot & Leg Massage">
                 <div class="card-image-wrap">
-                    <img src="images/service-foot.jpg" alt="Foot and Leg Massage" class="card-image" loading="lazy">
+                    <img src="images/service-foot-leg.jpg" alt="Foot and Leg Massage" class="card-image" loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-content">
@@ -455,7 +455,7 @@
             <!-- Service Card 9 -->
             <div class="service-card tilt-card scroll-reveal" data-service="60 Minutes Foot & Leg Massage">
                 <div class="card-image-wrap">
-                    <img src="images/service-foot.jpg" alt="60 Minutes Foot and Leg Massage" class="card-image"
+                    <img src="images/service-foot-leg-60.jpg" alt="60 Minutes Foot and Leg Massage" class="card-image"
                         loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
@@ -487,7 +487,7 @@
             <!-- Service Card 10 -->
             <div class="service-card tilt-card scroll-reveal" data-service="40 Minutes Body Massage">
                 <div class="card-image-wrap">
-                    <img src="images/service-fullbody.jpg" alt="40 Minutes Body Massage" class="card-image"
+                    <img src="images/service-body-40.jpg" alt="40 Minutes Body Massage" class="card-image"
                         loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
@@ -576,7 +576,7 @@
                 </div>
             </div>
             <div class="gallery-item scroll-reveal" style="--delay: 0.1s">
-                <img src="images/service-fullbody.jpg" alt="Traditional massage treatment" loading="lazy">
+                <img src="images/service-fullbody-90.jpg" alt="Traditional massage treatment" loading="lazy">
                 <div class="gallery-overlay">
                     <span>Traditional Treatment</span>
                 </div>
@@ -609,70 +609,308 @@
     </section>
 
     <!-- ═══════════════════════════════════════════════ -->
-    <!-- BOOKING MODAL                                   -->
+    <!-- BOOKING MODAL — Step 1: Service Selection       -->
     <!-- ═══════════════════════════════════════════════ -->
     <div id="bookingModal" class="modal-overlay">
-        <div class="modal">
+        <div class="modal booking-modal-wide">
             <button class="modal-close" onclick="closeBookingModal()" aria-label="Close">&times;</button>
-            <div class="modal-header">
-                <svg class="modal-lotus" viewBox="0 0 60 60">
-                    <path d="M30 5 C30 5,42 18,42 30 C42 40,30 50,30 50 C30 50,18 40,18 30 C18 18,30 5,30 5Z"
-                        fill="var(--gold)" opacity="0.3" />
-                    <path d="M30 15 C30 15,16 12,8 24 C0 36,14 46,20 43" fill="var(--green)" opacity="0.2" />
-                    <path d="M30 15 C30 15,44 12,52 24 C60 36,46 46,40 43" fill="var(--green)" opacity="0.2" />
-                </svg>
-                <h2>Book Your Healing Experience</h2>
-                <p>Select your treatment and preferred time</p>
+
+            <div class="booking-step1-header">
+                <h2>Choose Your Treatment</h2>
+                <p>Select a service below to begin your booking</p>
             </div>
-            <form class="modal-form" id="bookingForm" onsubmit="return false;">
-                <div class="form-group">
-                    <label for="servicePick">Treatment</label>
-                    <select id="servicePick" required>
-                        <option value="">Select a treatment...</option>
-                        <option value="Back Neck & Shoulder Massage">Back Neck & Shoulder Massage</option>
-                        <option value="Face Massage">Face Massage</option>
-                        <option value="Hand Massage">Hand Massage</option>
-                        <option value="Head Massage">Head Massage</option>
-                        <option value="90 Minutes Full Body Massage">90 Minutes Full Body Massage</option>
-                        <option value="60 Minutes Full Body Massage">60 Minutes Full Body Massage</option>
-                        <option value="Foot Massage">Foot Massage</option>
-                        <option value="Foot & Leg Massage">Foot & Leg Massage</option>
-                        <option value="60 Minutes Foot & Leg Massage">60 Minutes Foot & Leg Massage</option>
-                        <option value="40 Minutes Body Massage">40 Minutes Body Massage</option>
-                    </select>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="bookDate">Preferred Date</label>
-                        <input type="date" id="bookDate" required>
+            <div class="booking-services-grid">
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('Back Neck &amp; Shoulder Massage','45','Release deep tension from your upper body. Traditional herbal oil techniques target the back, neck and shoulder muscles for deep relief and relaxation.','service-back-neck.jpg','Relaxation')">
+                    <div class="bk-service-img"><img src="images/service-back-neck.jpg"
+                            alt="Back Neck &amp; Shoulder Massage" loading="lazy"></div>
+                    <div class="bk-service-info">
+                        <h3>Back Neck &amp; Shoulder</h3><span class="bk-tag">Relaxation</span>
                     </div>
-                    <div class="form-group">
-                        <label for="bookTime">Preferred Time</label>
-                        <input type="time" id="bookTime" required>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 45 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('Face Massage','30','Rejuvenate your skin with gentle Ayurvedic facial techniques. Natural herbal creams and oils restore glow, reduce puffiness and promote deep relaxation.','service-face.jpg','Rejuvenating')">
+                    <div class="bk-service-img"><img src="images/service-face.jpg" alt="Face Massage" loading="lazy">
+                    </div>
+                    <div class="bk-service-info">
+                        <h3>Face Massage</h3><span class="bk-tag">Rejuvenating</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 30 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('Hand Massage','30','Soothe tired hands with aromatic herbal oils and traditional pressure-point therapy. Perfect for relief from daily tension and screen fatigue.','service-hand.jpg','Soothing')">
+                    <div class="bk-service-img"><img src="images/service-hand.jpg" alt="Hand Massage" loading="lazy">
+                    </div>
+                    <div class="bk-service-info">
+                        <h3>Hand Massage</h3><span class="bk-tag">Soothing</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 30 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('Head Massage','30','Calm your mind with a deeply relaxing scalp and head massage. Cooling herbal preparations stimulate circulation and relieve tension and headaches.','service-head.jpg','Calming')">
+                    <div class="bk-service-img"><img src="images/service-head.jpg" alt="Head Massage" loading="lazy">
+                    </div>
+                    <div class="bk-service-info">
+                        <h3>Head Massage</h3><span class="bk-tag">Calming</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 30 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card featured"
+                    onclick="selectBookingService('90 Min Full Body Massage','90','Our signature experience — a complete head-to-toe healing journey using traditional Ceylon herbal oils. Experience the full power of ancient Ayurvedic wisdom.','service-fullbody-90.jpg','Signature')">
+                    <div class="bk-service-img"><img src="images/service-fullbody-90.jpg" alt="90 Min Full Body Massage"
+                            loading="lazy"></div>
+                    <div class="bk-service-info">
+                        <h3>90 Min Full Body</h3><span class="bk-tag signature-tag">&#10022; Signature</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 90 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('60 Min Full Body Massage','60','A focused full-body treatment using traditional herbal oils to restore balance, relieve muscle tension and revitalise your entire body naturally.','service-fullbody-60.jpg','Balancing')">
+                    <div class="bk-service-img"><img src="images/service-fullbody-60.jpg" alt="60 Min Full Body Massage"
+                            loading="lazy"></div>
+                    <div class="bk-service-info">
+                        <h3>60 Min Full Body</h3><span class="bk-tag">Balancing</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 60 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('Foot Massage','30','Revitalize your feet with herbal oil reflexology. This technique stimulates natural healing energy points and relieves daily fatigue effectively.','service-foot.jpg','Revitalizing')">
+                    <div class="bk-service-img"><img src="images/service-foot.jpg" alt="Foot Massage" loading="lazy">
+                    </div>
+                    <div class="bk-service-info">
+                        <h3>Foot Massage</h3><span class="bk-tag">Revitalizing</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 30 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('Foot &amp; Leg Massage','45','Complete lower body therapy combining herbal oil foot reflexology with deep leg muscle relief for a thoroughly relaxing experience.','service-foot-leg.jpg','Therapeutic')">
+                    <div class="bk-service-img"><img src="images/service-foot-leg.jpg" alt="Foot &amp; Leg Massage"
+                            loading="lazy"></div>
+                    <div class="bk-service-info">
+                        <h3>Foot &amp; Leg Massage</h3><span class="bk-tag">Therapeutic</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 45 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('60 Min Foot &amp; Leg Massage','60','An extended session combining traditional herbal oil reflexology with full therapeutic leg treatment for complete lower body restoration.','service-foot-leg-60.jpg','Extended')">
+                    <div class="bk-service-img"><img src="images/service-foot-leg-60.jpg"
+                            alt="60 Min Foot &amp; Leg Massage" loading="lazy"></div>
+                    <div class="bk-service-info">
+                        <h3>60 Min Foot &amp; Leg</h3><span class="bk-tag">Extended</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 60 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+                <div class="bk-service-card"
+                    onclick="selectBookingService('40 Min Body Massage','40','A quick yet effective body massage that re-energizes your day. Ideal for busy guests needing focused relief in a shorter time.','service-body-40.jpg','Express')">
+                    <div class="bk-service-img"><img src="images/service-body-40.jpg" alt="40 Min Body Massage"
+                            loading="lazy"></div>
+                    <div class="bk-service-info">
+                        <h3>40 Min Body Massage</h3><span class="bk-tag">Express</span>
+                    </div>
+                    <div class="bk-service-meta"><span class="bk-time"><svg width="13" height="13" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg> 40 min</span><button class="bk-book-btn">Book Now</button></div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ -->
+    <!-- BOOKING PAGE OVERLAY — Step 2: Full-Page View   -->
+    <!-- ═══════════════════════════════════════════════ -->
+    <div id="bookingPage" class="booking-page-overlay">
+        <div class="bp-topbar">
+            <button class="bp-back-btn" onclick="goBackToStep1()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                <span>All Services</span>
+            </button>
+            <div class="bp-brand">Ceylon Herbal Wellness</div>
+            <button class="bp-close-btn" onclick="closeBookingPage()" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="bp-body">
+            <!-- LEFT: Service Info Panel -->
+            <div class="bp-service-panel">
+                <div class="bp-service-img-wrap">
+                    <img id="bpServiceImg" src="" alt="" class="bp-service-img">
+                    <div class="bp-service-overlay"></div>
+                </div>
+                <div class="bp-service-details">
+                    <div class="bp-service-tag" id="bpServiceTag">Treatment</div>
+                    <h2 id="bpServiceName" class="bp-service-name">Service Name</h2>
+                    <div class="bp-service-chips">
+                        <span class="bp-chip">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M12 6v6l4 2" />
+                            </svg>
+                            <span id="bpDuration">— min</span>
+                        </span>
+                        <span class="bp-chip bp-chip-green">100% Natural</span>
+                        <span class="bp-chip bp-chip-green">Ayurvedic</span>
+                    </div>
+                    <p id="bpServiceDesc" class="bp-service-desc">Description here.</p>
+                    <ul class="bp-benefits">
+                        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg> Traditional Herbal Oils</li>
+                        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg> Expert Ayurvedic Therapists</li>
+                        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
+                                <path d="M22 4L12 14.01l-3-3" />
+                            </svg> Serene Arugam Bay Setting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- RIGHT: Booking Widget -->
+            <div class="bp-booking-area">
+                <div class="bp-booking-grid">
+                    <!-- Calendar -->
+                    <div class="bp-col bp-cal-col">
+                        <h4 class="bp-col-title">Select a Date and Time</h4>
+                        <div class="calendar-header">
+                            <button id="prevMonth" aria-label="Previous Month">&#8249;</button>
+                            <h3 id="currentMonthYear">Loading...</h3>
+                            <button id="nextMonth" aria-label="Next Month">&#8250;</button>
+                        </div>
+                        <div class="calendar-days-header">
+                            <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </div>
+
+                    <!-- Time Slots -->
+                    <div class="bp-col bp-time-col">
+                        <h4 class="bp-col-title">Availability for <span id="selectedDateDisplay">Select a Date</span>
+                        </h4>
+                        <div class="time-slots-grid" id="timeSlotsGrid">
+                            <div class="empty-state-msg">Please select a date first</div>
+                        </div>
+                    </div>
+
+                    <!-- Details Form -->
+                    <div class="bp-col bp-form-col">
+                        <h4 class="bp-col-title">Service Details</h4>
+                        <div class="bp-service-summary-box">
+                            <strong id="bpFormServiceName">—</strong>
+                            <span id="bpFormDuration" class="bp-form-dur"></span>
+                        </div>
+
+                        <select id="servicePick" style="display:none"></select>
+
+                        <div class="bp-form-group">
+                            <label for="bookName">Your Name *</label>
+                            <input type="text" id="bookName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="bp-form-group">
+                            <label for="bookPhone">Phone Number</label>
+                            <input type="tel" id="bookPhone" placeholder="e.g. +94 77 123 4567">
+                        </div>
+
+                        <div class="bp-booking-summary">
+                            <div class="bp-summary-row">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                                <span id="summaryDate">No date selected</span>
+                            </div>
+                            <div class="bp-summary-row">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 6v6l4 2" />
+                                </svg>
+                                <span id="summaryTime">No time selected</span>
+                            </div>
+                        </div>
+
+                        <div class="bp-action-btns">
+                            <button type="button" class="bp-whatsapp-btn" onclick="bookViaWhatsApp()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                </svg>
+                                WhatsApp
+                            </button>
+                            <button type="button" class="bp-email-btn" onclick="bookViaEmail()">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                                Email
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <div class="form-group">
-                    <label for="bookName">Your Name</label>
-                    <input type="text" id="bookName" placeholder="Enter your name" required>
-                </div>
-                <div class="form-actions">
-                    <button type="button" class="btn-whatsapp magnetic-btn" onclick="bookViaWhatsApp()">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                        </svg>
-                        <span>Book via WhatsApp</span>
-                    </button>
-                    <button type="button" class="btn-email magnetic-btn" onclick="bookViaEmail()">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                            <path d="M22 4l-10 8L2 4" />
-                        </svg>
-                        <span>Book via Email</span>
-                    </button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
 
